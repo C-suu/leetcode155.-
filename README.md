@@ -33,8 +33,8 @@
 ```python
 class MinStack: # 1. 定义最小栈的类
     def __init__(self): # 2. 初始化方法
-        # 这里的 0 写成任意数都可以，反正用不到
-        self.st = [(0, inf)]  # 3. 初始化内部列表st，并放入哨兵元组 (任意值, 正无穷)
+        # 这里的 0 写成任意数都可以，反正用不到【个人习惯改成inf】
+        self.st = [(inf, inf)]  # 3. 初始化内部列表st，并放入哨兵元组 (任意值, 正无穷)
 
     def push(self, val: int) -> None: # 4. 定义入栈方法，接收一个整数 val
         self.st.append((val, min(self.st[-1][1], val))) # 5. 将 (当前值, 新的最小值) 打包并追加到列表末尾
